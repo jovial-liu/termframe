@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a focused improvement to termframe.
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to show or automate?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What would a small, dependency-free solution look like?
+    validations:
+      required: true
