@@ -19,6 +19,7 @@ The result is a standalone image that works in a README, GitHub issue, blog post
 
 ```bash
 termframe render output.txt --format html --out output.html --theme light
+cat output.txt | termframe render --out output.svg
 ```
 
 Formats:

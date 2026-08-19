@@ -1,6 +1,6 @@
 {
   "name": "termframe",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn terminal output into shareable SVG and HTML frames.",
   "type": "module",
   "bin": { "termframe": "./bin/termframe.mjs" },

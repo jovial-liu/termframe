@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { renderHtml, renderJson, renderSvg } from '../src/render.mjs';
 
 const args = process.argv.slice(2);
-if (args[0] === '--version' || args[0] === '-v') { console.log('0.2.0'); process.exit(0); }
+if (args[0] === '--version' || args[0] === '-v') { console.log('0.3.0'); process.exit(0); }
 const command = ['--help', '-h', 'help'].includes(args[0]) ? args.shift() : (args[0] && !args[0].startsWith('-') ? args.shift() : 'run');
 if (['--help', '-h', 'help'].includes(command)) { printHelp(); process.exit(0); }
 if (!['run', 'render'].includes(command)) { console.error(`Unknown command: ${command}. Run "termframe --help".`); process.exit(2); }
@@ -33,8 +33,8 @@ try {
   let output = '';
   let exitCode = 0;
   if (command === 'render') {
-    if (!input) throw new Error('render requires an input text file');
-    output = await fs.readFile(input, 'utf8');
+    if (!input && process.stdin.isTTY) throw new Error('render requires a text file or piped input');
+    output = input && input !== '-' ? await fs.readFile(input, 'utf8') : await readStdin();
   } else {
     if (!commandArgs.length) throw new Error('run requires a command after --, for example: termframe run -- npm test');
     const child = spawn(commandArgs[0], commandArgs.slice(1), { env: safeEnvironment(), stdio: ['ignore', 'pipe', 'pipe'] });
@@ -60,13 +60,19 @@ function safeEnvironment() {
   return env;
 }
 
-function printHelp() { console.log(`termframe 0.2.0
+async function readStdin() {
+  let value = '';
+  for await (const chunk of process.stdin) value += chunk;
+  return value;
+}
+
+function printHelp() { console.log(`termframe 0.3.0
 
 Turn terminal output into a shareable SVG or HTML frame without taking a screenshot.
 
 Usage:
   termframe run [options] -- <command> [args...]
-  termframe render [options] <text-file>
+  termframe render [options] [text-file|-]
 
 Options:
   --out <file>       Output file (default: termframe.svg)

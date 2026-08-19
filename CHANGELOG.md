@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-08-20
+
+- Render piped stdin directly with `cat output.txt | termframe render`.
+- Accept `-` as an explicit stdin input.
+
 ## 0.2.0 — 2026-08-20
 
 - Add a composite GitHub Action for CI artifacts.
