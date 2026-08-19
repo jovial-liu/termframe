@@ -1,0 +1,17 @@
+{
+  "name": "termframe",
+  "version": "0.1.0",
+  "description": "Turn terminal output into shareable SVG and HTML frames.",
+  "type": "module",
+  "bin": { "termframe": "./bin/termframe.mjs" },
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check bin/termframe.mjs && node --check src/index.mjs && node --check src/render.mjs && node --check src/redact.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["terminal", "svg", "screenshot", "developer-tools", "readme", "cli"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/jovial-liu/termframe" },
+  "files": ["bin", "src", "LICENSE", "README.md", "CHANGELOG.md"]
+}

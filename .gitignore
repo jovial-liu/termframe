@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+termframe.svg
+termframe.html

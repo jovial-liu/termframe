@@ -1,0 +1,59 @@
+# termframe
+
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+Turn any terminal command into a shareable SVG or HTML frame—without taking a screenshot, opening a browser, or uploading output anywhere.
+
+![termframe demo](demo.svg)
+
+```bash
+npx --yes github:jovial-liu/termframe run \
+  --title "npm test" \
+  --out test.svg \
+  -- npm test
+```
+
+The result is a standalone image that works in a README, GitHub issue, blog post, or chat. ANSI colors are preserved, output is escaped for SVG, and common token-shaped values are redacted by default.
+
+## Render existing output
+
+```bash
+termframe render output.txt --format html --out output.html --theme light
+```
+
+Formats:
+
+- `svg` — portable, dependency-free image for Markdown and the web
+- `html` — a tiny self-contained page with responsive styling
+- `json` — redacted lines and metadata for automation
+
+## Use it in CI
+
+```bash
+set +e
+termframe run --out test-output.svg --title "CI failure" -- npm test
+status=$?
+set -e
+echo "artifact: test-output.svg"
+exit "$status"
+```
+
+Even when the command fails, `termframe` writes the artifact before returning the wrapped exit code. That makes it useful for CI artifacts and bug reports.
+
+## Security
+
+The child process receives a small environment containing `PATH`, terminal settings, and basic temporary-directory variables. Output never leaves the machine. Redaction is best-effort; review generated artifacts before publishing them.
+
+## Development
+
+Requires Node.js 18+ and has no runtime dependencies.
+
+```bash
+npm test
+npm run lint
+node bin/termframe.mjs run --out demo.svg -- printf 'hello\n'
+```
+
+## License
+
+MIT © termframe contributors
