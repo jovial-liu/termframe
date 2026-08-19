@@ -1,0 +1,44 @@
+name: termframe
+description: Capture a command as a shareable SVG, HTML, or JSON terminal frame.
+author: termframe contributors
+inputs:
+  command:
+    description: Command to run and capture.
+    required: true
+  output:
+    description: Artifact file to write.
+    required: false
+    default: termframe.svg
+  title:
+    description: Terminal window title.
+    required: false
+    default: terminal
+  format:
+    description: "Output format: svg, html, or json."
+    required: false
+    default: svg
+outputs:
+  exit-code:
+    description: Exit code returned by the captured command.
+    value: "${{ steps.capture.outputs.exit-code }}"
+runs:
+  using: composite
+  steps:
+    - name: Capture terminal frame
+      id: capture
+      shell: bash
+      env:
+        TERMFRAME_COMMAND: ${{ inputs.command }}
+        TERMFRAME_OUTPUT: ${{ inputs.output }}
+        TERMFRAME_TITLE: ${{ inputs.title }}
+        TERMFRAME_FORMAT: ${{ inputs.format }}
+      run: |
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/termframe.mjs" run \
+          --out "$TERMFRAME_OUTPUT" \
+          --title "$TERMFRAME_TITLE" \
+          --format "$TERMFRAME_FORMAT" \
+          -- bash -lc "$TERMFRAME_COMMAND"
+        code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        exit "$code"

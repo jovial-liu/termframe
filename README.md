@@ -40,6 +40,21 @@ exit "$status"
 
 Even when the command fails, `termframe` writes the artifact before returning the wrapped exit code. That makes it useful for CI artifacts and bug reports.
 
+Or use the composite action:
+
+```yaml
+- uses: jovial-liu/termframe@v1
+  with:
+    command: npm test
+    output: test-output.svg
+    title: CI test output
+- uses: actions/upload-artifact@v4
+  if: always()
+  with:
+    name: terminal-frame
+    path: test-output.svg
+```
+
 ## Security
 
 The child process receives a small environment containing `PATH`, terminal settings, and basic temporary-directory variables. Output never leaves the machine. Redaction is best-effort; review generated artifacts before publishing them.

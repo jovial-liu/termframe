@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { renderHtml, renderJson, renderSvg } from '../src/render.mjs';
 
 const args = process.argv.slice(2);
-if (args[0] === '--version' || args[0] === '-v') { console.log('0.1.0'); process.exit(0); }
+if (args[0] === '--version' || args[0] === '-v') { console.log('0.2.0'); process.exit(0); }
 const command = ['--help', '-h', 'help'].includes(args[0]) ? args.shift() : (args[0] && !args[0].startsWith('-') ? args.shift() : 'run');
 if (['--help', '-h', 'help'].includes(command)) { printHelp(); process.exit(0); }
 if (!['run', 'render'].includes(command)) { console.error(`Unknown command: ${command}. Run "termframe --help".`); process.exit(2); }
@@ -60,7 +60,7 @@ function safeEnvironment() {
   return env;
 }
 
-function printHelp() { console.log(`termframe 0.1.0
+function printHelp() { console.log(`termframe 0.2.0
 
 Turn terminal output into a shareable SVG or HTML frame without taking a screenshot.
 
