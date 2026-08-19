@@ -11,6 +11,13 @@ test('renders ANSI colors into a standalone SVG', () => {
   assert.match(svg, /build/);
 });
 
+test('shows the wrapped command exit code in the frame', () => {
+  const svg = renderSvg('failed', { title: 'CI', exitCode: 7 });
+  assert.match(svg, /exit 7/);
+  assert.match(svg, /#ff7b72/);
+  assert.equal(JSON.parse(renderJson('failed', { exitCode: 7 })).exitCode, 7);
+});
+
 test('renders HTML and JSON without leaking token-shaped output', () => {
   const output = 'TOKEN=super-secret ghp_1234567890123456789012345678901234567890';
   assert.doesNotMatch(renderHtml(output), /super-secret|ghp_/);

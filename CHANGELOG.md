@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-08-20
+
+- Show the wrapped command's exit code in SVG and HTML headers.
+- Include `exitCode` in JSON output for automation.
+
 ## 0.3.0 — 2026-08-20
 
 - Render piped stdin directly with `cat output.txt | termframe render`.

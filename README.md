@@ -16,6 +16,8 @@ npx --yes github:jovial-liu/termframe run \
 
 The result is a standalone image that works in a README, GitHub issue, blog post, or chat. ANSI colors are preserved, output is escaped for SVG, and common token-shaped values are redacted by default.
 
+When using `run`, the frame header also shows the wrapped command's exit code—for example, a red `exit 7` on a failed CI artifact.
+
 ## Why termframe?
 
 `termframe` is for the moment after a command runs—not for recording a whole terminal session:

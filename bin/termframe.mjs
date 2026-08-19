@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { renderHtml, renderJson, renderSvg } from '../src/render.mjs';
 
 const args = process.argv.slice(2);
-if (args[0] === '--version' || args[0] === '-v') { console.log('0.3.0'); process.exit(0); }
+if (args[0] === '--version' || args[0] === '-v') { console.log('0.4.0'); process.exit(0); }
 const command = ['--help', '-h', 'help'].includes(args[0]) ? args.shift() : (args[0] && !args[0].startsWith('-') ? args.shift() : 'run');
 if (['--help', '-h', 'help'].includes(command)) { printHelp(); process.exit(0); }
 if (!['run', 'render'].includes(command)) { console.error(`Unknown command: ${command}. Run "termframe --help".`); process.exit(2); }
@@ -48,7 +48,8 @@ try {
     output = [stdout, stderr].filter(Boolean).join(stdout && stderr ? '\n' : '');
     exitCode = result.error ? 1 : result.code;
   }
-  const rendered = format === 'html' ? renderHtml(output, { title, theme, width }) : format === 'json' ? renderJson(output, { title, theme }) : renderSvg(output, { title, theme, width });
+  const renderOptions = { title, theme, width, exitCode: command === 'run' ? exitCode : undefined };
+  const rendered = format === 'html' ? renderHtml(output, renderOptions) : format === 'json' ? renderJson(output, renderOptions) : renderSvg(output, renderOptions);
   await fs.writeFile(out, rendered);
   console.error(`termframe: wrote ${out}`);
   process.exitCode = exitCode;
@@ -66,7 +67,7 @@ async function readStdin() {
   return value;
 }
 
-function printHelp() { console.log(`termframe 0.3.0
+function printHelp() { console.log(`termframe 0.4.0
 
 Turn terminal output into a shareable SVG or HTML frame without taking a screenshot.
 

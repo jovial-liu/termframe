@@ -8,13 +8,16 @@ export function renderSvg(input, options = {}) {
   const theme = options.theme === 'light' ? LIGHT : DARK;
   const title = options.title ?? 'terminal';
   const width = Math.max(420, Number(options.width) || 980);
+  const exitCode = Number.isInteger(options.exitCode) ? options.exitCode : null;
+  const statusColor = exitCode === null ? theme.muted : exitCode === 0 ? theme.green : theme.red;
+  const statusText = exitCode === null ? '' : `exit ${exitCode}`;
   const padding = 28;
   const lineHeight = 22;
   const lines = redact(input).replace(/\r/g, '').split('\n').slice(0, 240);
   const height = Math.max(116, padding * 2 + 34 + lines.length * lineHeight);
   const body = lines.map((line, index) => renderLine(line, padding, 78, padding + 56 + index * lineHeight, theme)).join('');
   const dots = [theme.red, theme.yellow, theme.green].map((color, index) => `<circle cx="${padding + index * 18}" cy="${padding + 2}" r="5" fill="${color}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)} terminal output"><rect width="100%" height="100%" rx="14" fill="${theme.background}"/><rect x="0" y="0" width="100%" height="44" rx="14" fill="${theme.chrome}"/><rect x="0" y="30" width="100%" height="14" fill="${theme.chrome}"/>${dots}<text x="${width / 2}" y="${padding + 6}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="${theme.muted}">${escapeXml(title)}</text>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)} terminal output"><rect width="100%" height="100%" rx="14" fill="${theme.background}"/><rect x="0" y="0" width="100%" height="44" rx="14" fill="${theme.chrome}"/><rect x="0" y="30" width="100%" height="14" fill="${theme.chrome}"/>${dots}<text x="${width / 2}" y="${padding + 6}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="${theme.muted}">${escapeXml(title)}</text>${statusText ? `<text x="${width - padding}" y="${padding + 6}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="${statusColor}">${statusText}</text>` : ''}${body}</svg>`;
 }
 
 export function renderHtml(input, options = {}) {
@@ -24,7 +27,7 @@ export function renderHtml(input, options = {}) {
 
 export function renderJson(input, options = {}) {
   const clean = redact(input).replace(/\r/g, '');
-  return JSON.stringify({ title: options.title ?? 'terminal', theme: options.theme === 'light' ? 'light' : 'dark', lines: clean.split('\n') }, null, 2);
+  return JSON.stringify({ title: options.title ?? 'terminal', theme: options.theme === 'light' ? 'light' : 'dark', exitCode: Number.isInteger(options.exitCode) ? options.exitCode : null, lines: clean.split('\n') }, null, 2);
 }
 
 function renderLine(line, x, charWidth, y, theme) {
