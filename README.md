@@ -1,5 +1,6 @@
 # termframe
 
+![Release](https://img.shields.io/github/v/release/jovial-liu/termframe?label=release)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 Turn any terminal command into a shareable SVG or HTML frame—without taking a screenshot, opening a browser, or uploading output anywhere.
@@ -14,6 +15,16 @@ npx --yes github:jovial-liu/termframe run \
 ```
 
 The result is a standalone image that works in a README, GitHub issue, blog post, or chat. ANSI colors are preserved, output is escaped for SVG, and common token-shaped values are redacted by default.
+
+## Why termframe?
+
+`termframe` is for the moment after a command runs—not for recording a whole terminal session:
+
+- no browser, Puppeteer, server, or network connection
+- SVG is the default, so the artifact stays sharp in a README
+- failed CI commands still produce an artifact before returning their exit code
+- token-shaped output is redacted before it reaches the image
+- the same renderer works as a CLI, a pipe, a Node library, or a GitHub Action
 
 ## Render existing output
 
